@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>청렴사회실천시민연대 | 시민의 힘으로 만드는 투명한 대한민국</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        integrity: {
+                            500: '#059669',
+                            600: '#047857',
+                            700: '#065f46',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.93);
+            backdrop-filter: blur(16px);
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #0b2545 0%, #134074 45%, #047857 100%);
+        }
+        .glow-text {
+            text-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+        }
+        .cert-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-sky-500 selection:text-white">
+
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-200/80 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3.5 group">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-900 to-integrity-600 flex items-center justify-center text-white shadow-lg shadow-sky-900/20 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-scale-balanced text-xl"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-black tracking-tight text-slate-900 block leading-none">청렴사회실천시민연대</span>
+                    <span class="text-[10px] text-brand-700 font-bold tracking-widest uppercase block mt-1">Civic Coalition for Integrity</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-slate-600 font-medium text-sm">
+                <a href="#about" class="hover:text-brand-700 transition-colors">연대 소개</a>
+                <a href="#campaigns" class="hover:text-brand-700 transition-colors">주요 사업</a>
+                <a href="#whistleblow" class="hover:text-integrity-600 text-emerald-700 font-bold flex items-center gap-2 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                    익명 공익제보
+                </a>
+                <a href="#transparency" class="hover:text-brand-700 transition-colors">투명성 보고</a>
+                <a href="#news" class="hover:text-brand-700 transition-colors">소식 & 자료실</a>
+            </nav>
+
+            <div class="hidden lg:flex items-center gap-3">
+                <button onclick="openModal('pledgeModal')" class="px-4 py-2.5 rounded-xl border border-brand-600 text-brand-700 font-semibold hover:bg-brand-50 transition-all text-sm">
+                    <i class="fa-solid fa-pen-nib mr-1.5"></i> 서약 동참
+                </button>
+                <button onclick="openModal('donateModal')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-700 to-integrity-600 text-white font-semibold hover:opacity-95 shadow-md shadow-brand-700/20 transition-all text-sm">
+                    <i class="fa-solid fa-heart mr-1.5 text-rose-300"></i> 후원하기
+                </button>
+            </div>
+
+            <button id="mobileMenuBtn" class="md:hidden p-2 text-slate-600 hover:text-slate-900 focus:outline-none">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="#about" class="block py-2 text-slate-700 font-medium hover:text-brand-600">연대 소개</a>
+            <a href="#campaigns" class="block py-2 text-slate-700 font-medium hover:text-brand-600">주요 사업</a>
+            <a href="#whistleblow" class="block py-2 text-emerald-700 font-bold hover:text-emerald-800">익명 공익제보센터</a>
+            <a href="#transparency" class="block py-2 text-slate-700 font-medium hover:text-brand-600">투명성 보고서</a>
+            <a href="#news" class="block py-2 text-slate-700 font-medium hover:text-brand-600">소식 & 자료실</a>
+            <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
+                <button onclick="openModal('pledgeModal')" class="w-full py-2.5 rounded-xl border border-brand-600 text-brand-700 font-semibold text-center text-sm">
+                    시민 청렴 서약
+                </button>
+                <button onclick="openModal('donateModal')" class="w-full py-2.5 rounded-xl bg-brand-700 text-white font-semibold text-center text-sm">
+                    연대 후원하기
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative pt-32 pb-20 md:pt-40 md:pb-28 hero-bg text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-sky-400/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Main Headline -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-sky-200 text-xs sm:text-sm font-medium mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        예산 감시 · 익명 공익제보 보호 · 부패 방지
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight sm:leading-tight lg:leading-tight mb-6">
+                        투명한 대한민국,<br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-200 via-emerald-200 to-white glow-text">시민의 정의로운 용기</span>로<br>
+                        지켜냅니다.
+                    </h1>
+                    <p class="text-slate-200 text-base sm:text-lg mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light">
+                        청렴사회실천시민연대는 권력형 비리와 예산 유용을 시민의 눈으로 상시 감시하고, 
+                        공익제보자의 안전과 신원을 완전하게 보호하는 독립된 비영리 시민 단체입니다.
+                    </p>
+                    
+                    <!-- Hero CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <button onclick="scrollToSection('whistleblow')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-lg shadow-xl shadow-emerald-950/40 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-user-shield text-xl"></i>
+                            익명 공익제보 접수
+                        </button>
+                        <button onclick="openModal('pledgeModal')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold text-lg backdrop-blur-sm transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-file-signature"></i>
+                            청렴 서약 참여
+                        </button>
+                    </div>
+
+                    <!-- Security Trust Badges -->
+                    <div class="mt-10 pt-8 border-t border-white/15 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-slate-300 text-xs sm:text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-lock text-emerald-400"></i>
+                            <span>256-bit AES 암호화 접수</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-building-shield text-emerald-400"></i>
+                            <span>기부금 지정단체 (소득공제)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-chart-pie text-emerald-400"></i>
+                            <span>100% 재정 공개</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-900/60 backdrop-blur-xl border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl text-white relative">
+                        <div class="flex items-center justify-between pb-5 border-b border-white/10">
+                            <div>
+                                <p class="text-[11px] text-sky-300 font-bold uppercase tracking-wider">Impact Dashboard</p>
+                                <h3 class="text-lg font-bold mt-0.5">시민연대 실시간 활동 성과</h3>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs border border-emerald-400/30 font-mono">2026 LIVE</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 mt-6">
+                            <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                                <p class="text-xs text-slate-300 mb-1">누적 공익제보 처리</p>
+                                <p class="text-2xl sm:text-3xl font-black text-emerald-400" id="counterReport">1,540<span class="text-sm font-normal text-slate-300 ml-0.5">건</span></p>
+                            </div>
+                            <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                                <p class="text-xs text-slate-300 mb-1">환수된 국고/예산</p>
+                                <p class="text-2xl sm:text-3xl font-black text-sky-300" id="counterMoney">358<span class="text-sm font-normal text-slate-300 ml-0.5">억원</span></p>
+                            </div>
+                            <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                                <p class="text-xs text-slate-300 mb-1">서약 참여 시민</p>
+                                <p class="text-2xl sm:text-3xl font-black text-amber-300" id="counterPledge">48,210<span class="text-sm font-normal text-slate-300 ml-0.5">명</span></p>
+                            </div>
+                            <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                                <p class="text-xs text-slate-300 mb-1">제도개선 승소/권고</p>
+                                <p class="text-2xl sm:text-3xl font-black text-purple-300">98.6<span class="text-sm font-normal text-slate-300 ml-0.5">%</span></p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-bullhorn"></i>
+                            </div>
+                            <div class="text-xs text-slate-200 leading-snug">
+                                <span class="font-bold text-emerald-300">최근 주요 성과:</span> 지방 지자체 수의계약 분할발주 특혜 비리 조사진행 중 (감사원 이송 완료)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-600 text-xs font-extrabold tracking-wider uppercase bg-brand-50 px-3.5 py-1.5 rounded-full border border-brand-100">Our Core Vision</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-4 mb-4">공정이 살아 숨 쉬는 사회를 향한 4대 핵심 가치</h2>
+                <p class="text-slate-600 text-base leading-relaxed">
+                    청렴사회실천시민연대는 어떠한 정당이나 이익집단에도 치우치지 않는 철저한 독립성으로 행동합니다.
+                </p>
+            </div>
+
+            <!-- Core 4 Pillars -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200/80 hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-brand-600/20">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">예산 & 권력 감시</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        지방자치단체, 공공기관의 업무추진비와 사업 수의계약 내역을 전수 분석하여 혈세 낭비를 막아냅니다.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200/80 hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-emerald-600/20">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">공익제보자 무상 지원</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        신고 접수부터 법률 대리, 신원 보호, 보복 불이익 방지까지 변호인단과 전과정을 함께 대응합니다.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200/80 hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-amber-500/20">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">청렴 교육 & 유스 클럽</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        미래 세대 청소년과 청년을 위한 정직과 공정 교육 프로그램 및 청렴 리더십 앰버서더를 운영합니다.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200/80 hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-indigo-600/20">
+                        <i class="fa-solid fa-gavel"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">반부패 입법 개혁</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        실효성 있는 부패 방지 법안 입법 발의 및 공공기관 청렴도 실태 평가 제도를 엄격히 검증합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="campaigns" class="py-20 bg-slate-100 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-emerald-700 text-xs font-bold tracking-wider uppercase bg-emerald-100 px-3.5 py-1.5 rounded-full border border-emerald-200">Key Campaigns</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-4">2026 시민 참여 행동 프로젝트</h2>
+                </div>
+                <p class="text-slate-600 text-sm sm:text-base max-w-md mt-4 md:mt-0">
+                    직접 참여를 통해 세상을 바꾸는 시민연대의 다양한 개별 프로젝트를 살펴보세요.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Campaign 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="h-44 bg-gradient-to-r from-slate-900 to-sky-900 p-6 flex flex-col justify-between text-white relative">
+                            <span class="px-3 py-1 bg-white/20 backdrop-blur-md text-white text-xs font-bold rounded-full w-max">상시 진행</span>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">우리동네 예산 감시단</h3>
+                                <p class="text-sky-200 text-xs mt-1">Local Budget Watchdog Project</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                내 지역 지자체의 낭비성 예산, 해외 출장비 부풀리기, 수의계약 집중 현상을 모니터링합니다.
+                            </p>
+                            <ul class="text-xs text-slate-500 space-y-2 mb-6">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> 정보공개청구 실습 및 모니터링</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> 분기별 지자체 수의계약 점검</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-0">
+                        <button onclick="openModal('volunteerModal')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-brand-50 text-brand-700 font-semibold text-sm transition-colors border border-slate-200">
+                            감시단 참여 신청
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Campaign 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="h-44 bg-gradient-to-r from-emerald-900 to-teal-800 p-6 flex flex-col justify-between text-white relative">
+                            <span class="px-3 py-1 bg-white/20 backdrop-blur-md text-white text-xs font-bold rounded-full w-max">법률/신고 지원</span>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">공익신고자 든든 쉴드</h3>
+                                <p class="text-emerald-200 text-xs mt-1">Whistleblower Protection</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                용기 있게 사회 부패를 제보한 공익신고자에게 법률 대리 및 긴급 구제 기금을 선제 지원합니다.
+                            </p>
+                            <ul class="text-xs text-slate-500 space-y-2 mb-6">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> 변호사회 협력 무상 법률지원</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> 신원 노출 방지 인프라 제공</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-0">
+                        <button onclick="scrollToSection('whistleblow')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-emerald-50 text-emerald-700 font-semibold text-sm transition-colors border border-slate-200">
+                            익명 제보 접수하기
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Campaign 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="h-44 bg-gradient-to-r from-indigo-900 to-purple-900 p-6 flex flex-col justify-between text-white relative">
+                            <span class="px-3 py-1 bg-white/20 backdrop-blur-md text-white text-xs font-bold rounded-full w-max">청년 & 미래세대</span>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">청소년 청렴 앰버서더</h3>
+                                <p class="text-purple-200 text-xs mt-1">Youth Integrity Leadership</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                중·고교 및 대학교 내 청렴 동아리를 지원하고 디지털 반부패 아이디어 공모전을 주최합니다.
+                            </p>
+                            <ul class="text-xs text-slate-500 space-y-2 mb-6">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> 청년 반부패 아이디어 공모전</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> 학교 현장 워크숍 지원</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-0">
+                        <button onclick="openModal('volunteerModal')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-indigo-700 font-semibold text-sm transition-colors border border-slate-200">
+                            앰버서더 모집 안내
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="whistleblow" class="py-20 bg-slate-950 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Whistleblower Notice -->
+                <div class="lg:col-span-5">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30 mb-4">
+                        <i class="fa-solid fa-shield-halved"></i> 100% 완전 익명 보장
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black leading-tight mb-6">
+                        침묵을 깨는 용기,<br>
+                        시민연대가 완전한 철통 보안으로 지켜냅니다.
+                    </h2>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-8">
+                        공공기관, 교육청, 지자체, 일반기업의 뇌물, 수의계약 비리, 예산 유용 등 부패 행위를 알고 계시다면 안심하고 제보해주세요.
+                        본 서버는 접속자의 IP 및 기기 정보를 저장하지 않습니다.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+                            <i class="fa-solid fa-lock text-emerald-400 text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">IP & 쿠키 접속로그 미수집</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">제보자의 네트워크 IP 주소, 브라우저 식별자를 일절 기록하지 않는 기술 기반 구축</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+                            <i class="fa-solid fa-user-ninja text-sky-400 text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">전담 변호사 직접 검토</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">제보가 접수되면 전담 변호인단이 내용 검토 후 기관 조사 청구 및 법적 고발 착수</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-paper-plane text-emerald-400"></i> 익명 공익제보 빠른 접수
+                            </h3>
+                            <span class="text-xs text-emerald-400 font-mono bg-emerald-950/80 px-3 py-1 rounded-full border border-emerald-800">AES-256 ENCRYPTED</span>
+                        </div>
+
+                        <form id="whistleForm" onsubmit="handleWhistleSubmit(event)" class="space-y-5">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-2">제보 대상 / 기관 유형 <span class="text-emerald-400">*</span></label>
+                                <select id="reportCategory" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500">
+                                    <option value="">기관 선택</option>
+                                    <option value="지방자치단체">지방자치단체 / 구청 / 시청</option>
+                                    <option value="교육청 및 학교">교육청 및 국공립/사립 학교법인</option>
+                                    <option value="공기업 및 정부산하기관">공기업 및 정부 산하기관</option>
+                                    <option value="민간기업 및 특혜비리">민간기업 / 특혜 비리</option>
+                                    <option value="기타">기타 공익 침해</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-2">제보 제목 <span class="text-emerald-400">*</span></label>
+                                <input type="text" id="reportTitle" required placeholder="예: OO구청 수의계약 특혜성 분할발주 의혹건" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500 placeholder-slate-600">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-2">부패 및 불법 행위 상세내용 <span class="text-emerald-400">*</span></label>
+                                <textarea id="reportContent" required rows="4" placeholder="일시, 장소, 관련자, 구체적 예산 유용 방식 등을 적어주세요. 본인의 인적사항은 적지 마십시오." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500 placeholder-slate-600"></textarea>
+                            </div>
+
+                            <div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 text-xs text-slate-300">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" required class="rounded bg-slate-800 border-slate-700 text-emerald-500 focus:ring-0">
+                                    <span>[필수] 본 제보가 타인에 대한 악의적 허위 비방이 아님을 확인합니다.</span>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-base shadow-lg shadow-emerald-950/50 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                암호화하여 익명 접수 완료
+                            </button>
+                        </form>
+
+                        <!-- Tracking Result View -->
+                        <div id="whistleResult" class="hidden text-center py-6">
+                            <div class="w-14 h-14 bg-emerald-500/20 text-emerald-400 rounded-2xl flex items-center justify-center mx-auto text-2xl mb-4 border border-emerald-500/30">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-white mb-2">익명 공익제보가 정상 접수되었습니다!</h4>
+                            <p class="text-xs text-slate-300 max-w-sm mx-auto mb-6">
+                                제보 조사를 위한 고유 조회 코드입니다. 본 코드를 꼭 저장해 두셔야 처리 경과를 확인할 수 있습니다.
+                            </p>
+
+                            <div class="p-4 bg-slate-950 rounded-2xl border border-emerald-500/40 max-w-xs mx-auto mb-6 flex items-center justify-between">
+                                <span id="reportTrackCode" class="font-mono text-lg font-extrabold text-amber-300">CLEAN-2026-X892F</span>
+                                <button onclick="copyTrackCode()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg transition-colors">
+                                    복사
+                                </button>
+                            </div>
+
+                            <button onclick="resetWhistleForm()" class="text-xs text-slate-400 underline hover:text-white">
+                                추가 제보 작성하기
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="transparency" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-600 text-xs font-extrabold tracking-wider uppercase bg-brand-50 px-3.5 py-1.5 rounded-full border border-brand-100">Financial Integrity</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-4 mb-4">시민의 후원금, 1원 단위까지 100% 공개합니다</h2>
+                <p class="text-slate-600 text-base leading-relaxed">
+                    청렴사회실천시민연대는 정부 및 대기업의 후원금을 받지 않으며, 오직 깨끗한 시민 기부금으로만 운영되어 독립성을 유지합니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-50 border border-slate-200 rounded-3xl p-8 sm:p-10">
+                <!-- Left Expense Visual Progress Bars -->
+                <div class="lg:col-span-6 space-y-6">
+                    <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-pie text-brand-600"></i> 2025년 수입 및 지출 회계 보고
+                    </h3>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span>공익제보 조사 & 법률지원</span>
+                            <span class="text-brand-700">42% (3억 1,500만원)</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-brand-600 rounded-full" style="width: 42%;"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span>지자체 예산 감시 활동</span>
+                            <span class="text-emerald-700">28% (2억 1,000만원)</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-emerald-600 rounded-full" style="width: 28%;"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span>청렴 유스 교육 & 캠페인</span>
+                            <span class="text-amber-600">18% (1억 3,500만원)</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-amber-500 rounded-full" style="width: 18%;"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span>사무국 운영 & 행정비</span>
+                            <span class="text-slate-600">12% (9,000만원)</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-slate-500 rounded-full" style="width: 12%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 lg:border-l lg:border-slate-200 lg:pl-10 space-y-4">
+                    <div class="p-5 bg-white rounded-2xl border border-slate-200 flex items-center justify-between">
+                        <div>
+                            <p class="font-bold text-slate-900 text-sm">2025 외부 회계감사 보고서 (PDF)</p>
+                            <p class="text-xs text-slate-500 mt-0.5">독립 회계법인 감사 적정 의견 수임</p>
+                        </div>
+                        <button onclick="downloadReport('2025_audit')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition-colors shrink-0">
+                            <i class="fa-solid fa-download mr-1"></i> 다운로드
+                        </button>
+                    </div>
+
+                    <div class="p-5 bg-white rounded-2xl border border-slate-200 flex items-center justify-between">
+                        <div>
+                            <p class="font-bold text-slate-900 text-sm">2026 1분기 기부금 모금 및 집행 내역</p>
+                            <p class="text-xs text-slate-500 mt-0.5">국세청 홈택스 공식 고시 자료</p>
+                        </div>
+                        <button onclick="downloadReport('2026_q1')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition-colors shrink-0">
+                            <i class="fa-solid fa-download mr-1"></i> 다운로드
+                        </button>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs leading-relaxed flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-emerald-600 text-xl shrink-0"></i>
+                        <span>기부금품의 모집 및 사용에 관한 법률을 철저히 준수하며 매월 결산보고서를 공개합니다.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="news" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-brand-600 text-xs font-extrabold tracking-wider uppercase bg-brand-50 px-3.5 py-1.5 rounded-full border border-brand-100">News & Press</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-4">언론 보도자료 및 소식</h2>
+                </div>
+                <!-- Filter Tabs -->
+                <div class="flex items-center gap-2 mt-4 md:mt-0 bg-white p-1 rounded-xl border border-slate-200 text-xs font-bold" id="newsTabs">
+                    <button onclick="filterNews('all', this)" class="news-tab px-4 py-2 rounded-lg bg-brand-700 text-white font-semibold">전체</button>
+                    <button onclick="filterNews('press', this)" class="news-tab px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900">보도자료</button>
+                    <button onclick="filterNews('activity', this)" class="news-tab px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900">활동소식</button>
+                    <button onclick="filterNews('notice', this)" class="news-tab px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900">공지사항</button>
+                </div>
+            </div>
+
+            <!-- News Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="newsGrid">
+                <!-- News 1 -->
+                <article class="news-card bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-all flex flex-col justify-between" data-category="press">
+                    <div>
+                        <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
+                            <span class="px-2.5 py-1 rounded-md bg-sky-50 text-sky-700 font-bold border border-sky-100">보도자료</span>
+                            <time>2026.07.28</time>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2 hover:text-brand-600 cursor-pointer" onclick="openNewsModal(1)">
+                            [성명서] 지자체 관급공사 수의계약 특혜 의혹 감사원 조사 촉구
+                        </h3>
+                        <p class="text-slate-600 text-xs leading-relaxed line-clamp-3 mb-4">
+                            본 연대는 최근 제보된 지자체 특혜 분할발주 정황을 확인하고 감사원에 감사 청구서를 공식 접수하였습니다.
+                        </p>
+                    </div>
+                    <button onclick="openNewsModal(1)" class="text-xs text-brand-700 font-bold flex items-center gap-1 hover:gap-2 transition-all">
+                        자세히 보기 <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <!-- News 2 -->
+                <article class="news-card bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-all flex flex-col justify-between" data-category="activity">
+                    <div>
+                        <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-bold border border-emerald-100">활동소식</span>
+                            <time>2026.07.15</time>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2 hover:text-brand-600 cursor-pointer" onclick="openNewsModal(2)">
+                            제12회 청년 반부패 디지털 아이디어 공모전 개최
+                        </h3>
+                        <p class="text-slate-600 text-xs leading-relaxed line-clamp-3 mb-4">
+                            전국 청년 및 대학생을 대상으로 예산 감시 AI 알고리즘 및 반부패 정책 제안 아이디어를 공모합니다.
+                        </p>
+                    </div>
+                    <button onclick="openNewsModal(2)" class="text-xs text-brand-700 font-bold flex items-center gap-1 hover:gap-2 transition-all">
+                        자세히 보기 <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <!-- News 3 -->
+                <article class="news-card bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-all flex flex-col justify-between" data-category="notice">
+                    <div>
+                        <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-bold border border-slate-200">공지사항</span>
+                            <time>2026.07.02</time>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2 hover:text-brand-600 cursor-pointer" onclick="openNewsModal(3)">
+                            2026년 하반기 예산감시 시민 서포터즈 모집
+                        </h3>
+                        <p class="text-slate-600 text-xs leading-relaxed line-clamp-3 mb-4">
+                            지방의회 업무추진비 및 수의계약 내역 모니터링을 진행할 시민 서포터즈를 모십니다. (교육 무료)
+                        </p>
+                    </div>
+                    <button onclick="openNewsModal(3)" class="text-xs text-brand-700 font-bold flex items-center gap-1 hover:gap-2 transition-all">
+                        자세히 보기 <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gradient-to-r from-brand-900 via-brand-800 to-integrity-700 text-white text-center relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <span class="w-16 h-16 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-3xl text-emerald-300 mx-auto mb-6">
+                <i class="fa-solid fa-hands-holding-circle"></i>
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-black mb-6">당신의 후원이 정의로운 사회의 버팀목입니다</h2>
+            <p class="text-slate-200 text-base sm:text-lg mb-8 max-w-2xl mx-auto font-light">
+                정부 지원금 없이 오직 시민의 독립적인 기부로 이어지는 깨끗한 세상을 만듭니다.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="openModal('donateModal')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-lg shadow-xl transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-heart"></i> 정기/일시 후원하기
+                </button>
+                <button onclick="openModal('pledgeModal')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold text-lg backdrop-blur-sm transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-pen-nib"></i> 청렴 서약 동참
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 text-slate-400 py-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800">
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-brand-700 text-white flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <span class="text-lg font-bold text-white">사단법인 청렴사회실천시민연대</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4 max-w-sm">
+                        시민의 힘으로 부패를 감시하고 공익제보자를 보호하는 비영리 사단법인입니다.
+                    </p>
+                    <div class="flex items-center gap-3 text-slate-400 text-lg">
+                        <a href="#" class="hover:text-emerald-400"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="hover:text-emerald-400"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="hover:text-emerald-400"><i class="fa-solid fa-bold"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white text-sm font-bold mb-4">연대 안내</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#about" class="hover:text-white">비전 및 가치</a></li>
+                        <li><a href="#about" class="hover:text-white">임원진 및 고문단</a></li>
+                        <li><a href="#transparency" class="hover:text-white">외부 회계감사 보고</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white text-sm font-bold mb-4">시민 참여</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#whistleblow" class="hover:text-white">익명 공익제보 센터</a></li>
+                        <li><a href="#campaigns" class="hover:text-white">예산감시 시민단</a></li>
+                        <li><a href="javascript:void(0)" onclick="openModal('pledgeModal')" class="hover:text-white">시민 청렴 서약</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white text-sm font-bold mb-4">제보 및 문의</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-emerald-400"></i> 대표: 02-1588-0000</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-emerald-400"></i> 제보: 02-1588-0001</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-emerald-400"></i> clean@integritykorea.org</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>© 2026 사단법인 청렴사회실천시민연대. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-slate-300">개인정보처리방침</a>
+                    <a href="#" class="hover:text-slate-300">이용약관</a>
+                    <a href="#" class="hover:text-slate-300">공익제보자 보호규정</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="donateModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeModal('donateModal')" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mx-auto text-xl mb-3">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900">시민연대 후원하기</h3>
+                <p class="text-xs text-slate-500 mt-1">소득공제용 기부금 영수증이 발급됩니다.</p>
+            </div>
+
+            <div class="flex rounded-xl bg-slate-100 p-1 mb-6 text-xs font-bold">
+                <button id="typeMonthly" onclick="setDonateType('monthly')" class="flex-1 py-2.5 rounded-lg bg-white text-slate-900 shadow-sm">매월 정기후원</button>
+                <button id="typeOnce" onclick="setDonateType('once')" class="flex-1 py-2.5 rounded-lg text-slate-500 hover:text-slate-900">일시 후원</button>
+            </div>
+
+            <label class="block text-xs font-semibold text-slate-700 mb-2">후원 금액 선택</label>
+            <div class="grid grid-cols-3 gap-2.5 mb-6">
+                <button onclick="setAmount(10000, this)" class="amount-btn py-3 border border-slate-200 rounded-xl text-sm font-bold bg-brand-50 border-brand-600 text-brand-700">1만원</button>
+                <button onclick="setAmount(30000, this)" class="amount-btn py-3 border border-slate-200 rounded-xl text-sm font-bold">3만원</button>
+                <button onclick="setAmount(50000, this)" class="amount-btn py-3 border border-slate-200 rounded-xl text-sm font-bold">5만원</button>
+            </div>
+
+            <form onsubmit="handleDonateSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">성명 / 법인명</label>
+                    <input type="text" required placeholder="홍길동" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">휴대폰 번호</label>
+                    <input type="tel" required placeholder="010-1234-5678" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">결제 수단</label>
+                    <select class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-600">
+                        <option>CMS 자동이체 (은행 계좌)</option>
+                        <option>신용카드 자동 결제</option>
+                        <option>카카오페이 / 네이버페이</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm shadow-md transition-all mt-4">
+                    후원 신청 완료
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="pledgeModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeModal('pledgeModal')" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto text-xl mb-3">
+                    <i class="fa-solid fa-pen-nib"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900">시민 청렴 실천 서약</h3>
+                <p class="text-xs text-slate-500 mt-1">나로부터 시작되는 깨끗한 세상</p>
+            </div>
+
+            <div id="pledgeFormArea">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6 text-xs text-slate-700 leading-relaxed space-y-2">
+                    <p class="font-bold text-slate-900">나의 서약 약속:</p>
+                    <p>1. 일상 및 직무 과정에서 어떠한 부정청탁과 알선도 배격한다.</p>
+                    <p>2. 혈연·학연·지연에 따른 특혜와 불공정한 관행을 끊어낸다.</p>
+                    <p>3. 부당한 권력 남용과 세금 낭비 제보에 적극 동참한다.</p>
+                </div>
+
+                <form onsubmit="handlePledgeSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">서약자 성명</label>
+                        <input type="text" id="pledgeName" required placeholder="홍길동" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">실천 다짐 한마디</label>
+                        <input type="text" id="pledgeComment" placeholder="예: 정직이 기본이 되는 사회를 지원합니다!" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-600">
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all mt-4">
+                        서약 서명 및 디지털 증명서 발급
+                    </button>
+                </form>
+            </div>
+
+            <!-- Digital Pledge Certificate Badge Result -->
+            <div id="pledgeCardArea" class="hidden text-center">
+                <div class="cert-card p-6 rounded-2xl border border-slate-200 text-slate-800 my-4 relative overflow-hidden">
+                    <div class="text-brand-800 text-xs font-black tracking-widest uppercase mb-1">Civic Integrity Certificate</div>
+                    <h4 class="text-xl font-black text-slate-900 mb-4">시민 청렴 실천 증서</h4>
+                    
+                    <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                        위 사람은 공정하고 투명한 대한민국을 만들기 위해<br>
+                        <strong class="text-slate-900">청렴사회실천시민연대</strong>의 시민 서약에 동참하였음을 증명합니다.
+                    </p>
+
+                    <div class="py-3 px-4 bg-emerald-50 rounded-xl border border-emerald-200 text-xs font-bold text-emerald-800 mb-4">
+                        서약자: <span id="certNameDisplay" class="text-base text-slate-900 font-extrabold ml-1">홍길동</span>
+                    </div>
+
+                    <div class="text-[10px] text-slate-400 font-mono">발급일: 2026.07.30 | NO. INTG-2026-9912</div>
+                </div>
+
+                <button onclick="closeModal('pledgeModal')" class="w-full py-3 rounded-xl bg-slate-900 text-white font-bold text-xs mt-2">
+                    확인 및 창 닫기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="volunteerModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeModal('volunteerModal')" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">시민 서포터즈 지원</h3>
+            <p class="text-xs text-slate-500 mb-6">예산 감시단 및 리더십 앰버서더 신청</p>
+            
+            <form onsubmit="handleVolunteerSubmit(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">성명</label>
+                    <input type="text" required class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-600">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">연락처</label>
+                    <input type="tel" required placeholder="010-0000-0000" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-600">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">지원 희망 분야</label>
+                    <select class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-600">
+                        <option>우리동네 예산 감시단</option>
+                        <option>정보공개청구 시민 모니터링</option>
+                        <option>청소년 청렴 리더십 앰버서더</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-brand-700 text-white font-bold text-sm shadow-md mt-2">
+                    지원서 제출하기
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- News Content Modal -->
+    <div id="newsModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl max-h-[85vh] overflow-y-auto">
+            <button onclick="closeModal('newsModal')" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="newsModalContent"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 z-50 transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-3 text-sm">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="toastMessage">안내 메시지</span>
+    </div>
+
+    <script>
+        // Mobile Drawer Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Modal Handlers
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // Whistleblower Form Logic
+        function handleWhistleSubmit(e) {
+            e.preventDefault();
+            const form = document.getElementById('whistleForm');
+            const resultBox = document.getElementById('whistleResult');
+            const trackCodeEl = document.getElementById('reportTrackCode');
+
+            const randomCode = 'CLEAN-2026-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+            trackCodeEl.innerText = randomCode;
+
+            form.classList.add('hidden');
+            resultBox.classList.remove('hidden');
+
+            const counterReport = document.getElementById('counterReport');
+            let currentVal = parseInt(counterReport.innerText.replace(/,/g, ''));
+            counterReport.innerHTML = (currentVal + 1).toLocaleString() + '<span class="text-sm font-normal text-slate-300 ml-0.5">건</span>';
+
+            showToast('익명 제보가 성공적으로 암호화 접수되었습니다.');
+        }
+
+        function resetWhistleForm() {
+            document.getElementById('whistleForm').reset();
+            document.getElementById('whistleForm').classList.remove('hidden');
+            document.getElementById('whistleResult').classList.add('hidden');
+        }
+
+        function copyTrackCode() {
+            const trackCode = document.getElementById('reportTrackCode').innerText;
+            const tempInput = document.createElement('input');
+            tempInput.value = trackCode;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('고유 조회 코드가 클립보드에 복사되었습니다.');
+        }
+
+        // Donation Logic
+        let donateType = 'monthly';
+        let donateAmount = 10000;
+
+        function setDonateType(type) {
+            donateType = type;
+            const mBtn = document.getElementById('typeMonthly');
+            const oBtn = document.getElementById('typeOnce');
+            if (type === 'monthly') {
+                mBtn.className = "flex-1 py-2.5 rounded-lg bg-white text-slate-900 shadow-sm font-bold";
+                oBtn.className = "flex-1 py-2.5 rounded-lg text-slate-500 hover:text-slate-900";
+            } else {
+                oBtn.className = "flex-1 py-2.5 rounded-lg bg-white text-slate-900 shadow-sm font-bold";
+                mBtn.className = "flex-1 py-2.5 rounded-lg text-slate-500 hover:text-slate-900";
+            }
+        }
+
+        function setAmount(amt, btnElement) {
+            donateAmount = amt;
+            document.querySelectorAll('.amount-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-50', 'border-brand-600', 'text-brand-700');
+            });
+            btnElement.classList.add('bg-brand-50', 'border-brand-600', 'text-brand-700');
+        }
+
+        function handleDonateSubmit(e) {
+            e.preventDefault();
+            closeModal('donateModal');
+            showToast('후원 신청이 완료되었습니다. 따뜻한 후원에 감사드립니다!');
+        }
+
+        function handlePledgeSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('pledgeName').value || '시민';
+            document.getElementById('certNameDisplay').innerText = name;
+
+            document.getElementById('pledgeFormArea').classList.add('hidden');
+            document.getElementById('pledgeCardArea').classList.remove('hidden');
+
+            const counterPledge = document.getElementById('counterPledge');
+            let currentVal = parseInt(counterPledge.innerText.replace(/,/g, ''));
+            counterPledge.innerHTML = (currentVal + 1).toLocaleString() + '<span class="text-sm font-normal text-slate-300 ml-0.5">명</span>';
+
+            showToast(`${name}님의 서명이 완료되었습니다!`);
+        }
+
+        function handleVolunteerSubmit(e) {
+            e.preventDefault();
+            closeModal('volunteerModal');
+            showToast('서포터즈 지원서가 전달되었습니다. 순차 연락드리겠습니다.');
+        }
+
+        // News Modal Data
+        const newsData = {
+            1: {
+                title: "[성명서] 지자체 관급공사 수의계약 특혜 의혹 감사원 조사 촉구",
+                date: "2026.07.28",
+                category: "보도자료",
+                content: `
+                    <p class="mb-4">청렴사회실천시민연대는 최근 내부 익명제보센터로 접수된 지자체 관급공사 입찰 특혜 의혹건에 대해 전문 법률검토를 마쳤습니다.</p>
+                    <p class="mb-4">검토 결과 특정 업체에 최근 2년간 총 16건(약 26억 원 규모)의 계약이 수의계약 한도 차단을 피하기 위한 쪼개기 형식으로 집중 배정된 정황을 확인했습니다.</p>
+                    <p class="mb-4">본 연대는 감사원에 특별 감사 청구서를 공식 접수했으며, 불법 행위 확인 시 고발 조치를 이어갈 예정입니다.</p>
+                `
+            },
+            2: {
+                title: "제12회 청년 반부패 디지털 아이디어 공모전 개최",
+                date: "2026.07.15",
+                category: "활동소식",
+                content: `
+                    <p class="mb-4">청년 세대의 시각에서 우리 사회의 부패 문제를 바라보고, AI 기술을 결합한 반부패 솔루션을 찾기 위해 공모전을 개최합니다.</p>
+                    <p class="mb-4">공모 주제: 공공예산 유용 감지 AI 알고리즘, 청소년 청렴 모바일 콘텐츠 디자인 등</p>
+                `
+            },
+            3: {
+                title: "2026년 하반기 예산감시 시민 서포터즈 모집",
+                date: "2026.07.02",
+                category: "공지사항",
+                content: `
+                    <p class="mb-4">지방의회 및 지자체 업무추진비 내역을 직접 분석하고 바로잡을 시민 서포터즈를 모십니다. 전문가 무상 사전 워크숍이 제공됩니다.</p>
+                `
+            }
+        };
+
+        function openNewsModal(id) {
+            const data = newsData[id];
+            if (!data) return;
+            const container = document.getElementById('newsModalContent');
+            container.innerHTML = `
+                <span class="px-3 py-1 rounded-md bg-brand-50 text-brand-700 font-bold text-xs inline-block mb-2">${data.category}</span>
+                <span class="text-xs text-slate-400 block mb-3">${data.date}</span>
+                <h3 class="text-2xl font-bold text-slate-900 mb-6 leading-snug">${data.title}</h3>
+                <div class="text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-6">${data.content}</div>
+            `;
+            openModal('newsModal');
+        }
+
+        function filterNews(type, btnTarget) {
+            const cards = document.querySelectorAll('.news-card');
+            cards.forEach(card => {
+                if (type === 'all' || card.dataset.category === type) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            document.querySelectorAll('#newsTabs button').forEach(tab => {
+                tab.className = "news-tab px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900";
+            });
+            btnTarget.className = "news-tab px-4 py-2 rounded-lg bg-brand-700 text-white font-semibold";
+        }
+
+        function downloadReport(name) {
+            showToast(`${name} 다운로드가 완료되었습니다.`);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.innerText = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
